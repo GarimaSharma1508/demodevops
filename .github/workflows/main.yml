@@ -1,0 +1,26 @@
+name: SimpleCIWorkflow
+
+on:
+  push:
+    branches: [main]  # Triggers when pushing to 'main'
+  pull_request:
+    branches: [main]  # Optional: also runs on PRs to 'main'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest  # Use Ubuntu runner
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3  # Pulls your repo code into the runner
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'  # Change version as needed
+
+      - name: Install dependencies
+        run: npm install  # Or yarn install, pip install -r requirements.txt, etc.
+
+      - name: Run a test step
+        run: echo "✅ GitHub Actions is working!"
